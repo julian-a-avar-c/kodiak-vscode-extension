@@ -1,0 +1,46 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "npm",
+            "script": "compile",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "path": "client",
+            "label": "Compile Client",
+            "detail": "Compile the client extension"
+        },
+        {
+            "type": "npm",
+            "script": "compile",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "path": "server",
+            "label": "Compile Server",
+            "detail": "Compile the language server"
+        },
+        {
+            "label": "Build All",
+            "dependsOrder": "parallel",
+            "dependsOn": [
+                "Compile Client",
+                "Compile Server"
+            ],
+            "group": "build"
+        }
+    ]
+}

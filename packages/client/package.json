@@ -1,0 +1,82 @@
+{
+  "name": "kodiak-language",
+  "displayName": "Kodiak Language",
+  "description": "Language support for Kodiak",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension",
+  "contributes": {
+    "languages": [
+      {
+        "id": "kodiak",
+        "aliases": [
+          "Kodiak",
+          "kodiak"
+        ],
+        "extensions": [
+          ".kodiak",
+          ".kod"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kodiak",
+        "scopeName": "source.kodiak",
+        "path": "syntaxes/kodiak.tmLanguage.json"
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "kodiak",
+        "scopes": {
+          "variable": [
+            "variable"
+          ],
+          "function": [
+            "entity.name.function"
+          ],
+          "type": [
+            "entity.name.type"
+          ],
+          "keyword": [
+            "keyword"
+          ],
+          "string": [
+            "string"
+          ],
+          "number": [
+            "constant.numeric"
+          ],
+          "comment": [
+            "comment"
+          ]
+        }
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "^8.1.0",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-protocol": "^3.17.5",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -b",
+    "watch": "tsc -b -w",
+    "test": "vscode-test"
+  }
+}
