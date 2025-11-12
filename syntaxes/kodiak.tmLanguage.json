@@ -1,0 +1,260 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Kodiak",
+	"patterns": [
+		{
+			"include": "#keywords"
+		},
+		{
+			"include": "#types"
+		},
+		{
+			"include": "#functions"
+		},
+		{
+			"include": "#comments"
+		},
+		{
+			"include": "#strings"
+		},
+		{
+			"include": "#numbers"
+		},
+		{
+			"include": "#operators"
+		},
+		{
+			"include": "#constants"
+		}
+	],
+	"repository": {
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))(if|else|while|for|return|break|continue|match|with|try|catch)\\b"
+				},
+				{
+					"name": "keyword.declaration.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))(val|var|set|let|fun|type|class|struct|trait|enum|import|module)\\b"
+				},
+				{
+					"name": "keyword.operator.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))[<>]?\\.\\.[<>]?(?=$|[ \n,.:;\\\\(){}\\[\\]=#])"
+				}
+			]
+		},
+		"functions": {
+			"patterns": [
+				{
+					"name": "entity.name.function.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))[a-zA-Z~!$%^&*\\-+|<>/?][0-9a-zA-Z~!$%^&*\\-+|'\"<>/?]*(?=\\s*(\\(|\\\\))"
+				}
+			]
+		},
+		"variables": {
+			"patterns": [
+				{
+					"name": "variable.name.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))[a-zA-Z~!$%^&*\\-+|<>/?][0-9a-zA-Z~!$%^&*\\-+|'\"<>/?]*"
+				},
+				{
+					"name": "variable.parameter.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))[a-zA-Z~!$%^&*\\-+|<>/?][0-9a-zA-Z~!$%^&*\\-+|'\"<>/?]*"
+				},
+				{
+					"name": "variable.other.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))[a-zA-Z~!$%^&*\\-+|<>/?][0-9a-zA-Z~!$%^&*\\-+|'\"<>/?]*"
+				},
+				{
+					"name": "variable.language.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))(this|super|self)\\b"
+				},
+				{
+					"name": "entity.name.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))[a-zA-Z~!$%^&*\\-+|<>/?][0-9a-zA-Z~!$%^&*\\-+|'\"<>/?]*"
+				}
+			]
+		},
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.kodiak",
+					"begin": "\\[\\*\\]",
+					"end": "$"
+				},
+				{
+					"name": "comment.block.kodiak",
+					"begin": "\\[\\*",
+					"end": "\\*\\]",
+					"patterns": [
+						{
+							"include": "#kodiakdoc"
+						},
+						{
+							"include": "#comments"
+						}
+					]
+				}
+			]
+		},
+		"kodiakdoc": {
+			"patterns": [
+				{
+					"name": "keyword.other.documentation.kodiakdoc",
+					"match": "@(param|return)\\b"
+				},
+				{
+					"name": "variable.parameter.kodiakdoc",
+					"match": "(?<=@param\\s+)[a-zA-Z~!$%^&*\\-+|<>/?][0-9a-zA-Z~!$%^&*\\-+|'\"<>/?]*"
+				}
+			]
+		},
+		"strings": {
+			"patterns": [
+				{
+					"name": "string.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))\"[a-zA-Z~!$%^&*\\-+|<>/?][0-9a-zA-Z~!$%^&*\\-+|'\"<>/?]*(?=$|[ \n,.:;\\\\(){}\\[\\]=#])"
+				},
+				{
+					"name": "string.kodiak",
+					"begin": "\"\\[",
+					"end": "(?<!\\\\)\\]",
+					"patterns": [
+						{
+							"name": "constant.character.escape.kodiak",
+							"match": "\\\\[\\[\\]\\\\rnt]|u[0-9a-fA-F]{4}"
+						},
+						{
+							"include": "#string-interpolation"
+						}
+					]
+				}
+			]
+		},
+		"string-interpolation": {
+			"patterns": [
+				{
+					"name": "meta.embedded.expression.kodiak",
+					"begin": "\\(",
+					"end": "(?<!\\\\)\\)",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.interpolation.begin.kodiak"
+						}
+					},
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.interpolation.end.kodiak"
+						}
+					},
+					"patterns": [
+						{
+							"include": "#string-interpolation-content"
+						}
+					]
+				}
+			]
+		},
+		"string-interpolation-content": {
+			"patterns": [
+				{
+					"include": "#strings"
+				},
+				{
+					"begin": "\\(",
+					"end": "\\)",
+					"patterns": [
+						{
+							"include": "#string-interpolation-content"
+						}
+					]
+				},
+				{
+					"begin": "\\[",
+					"end": "\\]",
+					"patterns": [
+						{
+							"include": "#string-interpolation-content"
+						}
+					]
+				},
+				{
+					"begin": "\\{",
+					"end": "\\}",
+					"patterns": [
+						{
+							"include": "#string-interpolation-content"
+						}
+					]
+				},
+				{
+					"include": "#keywords"
+				},
+				{
+					"include": "#types"
+				},
+				{
+					"include": "#functions"
+				},
+				{
+					"include": "#variables"
+				},
+				{
+					"include": "#numbers"
+				},
+				{
+					"include": "#operators"
+				},
+				{
+					"include": "#constants"
+				}
+			]
+		},
+		"numbers": {
+			"patterns": [
+				{
+					"name": "constant.numeric.integer.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))\\d+(?=$|[ \n,.:;\\\\(){}\\[\\]=#])"
+				},
+				{
+					"name": "constant.numeric.float.kodiak",
+					"match": "(?:(?<=^)|(?<=[ \n,.:;\\\\(){}\\[\\]=#]))\\d+\\.\\d+(?=$|[ \n,.:;\\\\(){}\\[\\]=#])"
+				}
+			]
+		},
+		"operators": {
+			"patterns": [
+				{
+					"name": "keyword.operator.arithmetic.kodiak",
+					"match": "[ ,.:;\\\\(){}\\[\\]=#][+\\-*/%][ ,.:;\\\\(){}\\[\\]=#]"
+				},
+				{
+					"name": "keyword.operator.assignment.kodiak",
+					"match": "[ ,.:;\\\\(){}\\[\\]=#]=[ ,.:;\\\\(){}\\[\\]=#]"
+				},
+				{
+					"name": "keyword.operator.comparison.kodiak",
+					"match": " (==|!=|<=|>=|<|>) "
+				},
+				{
+					"name": "keyword.operator.logical.kodiak",
+					"match": " (&&|\\|\\||!) "
+				},
+				{
+					"name": "keyword.operator.access.kodiak",
+					"match": "(\\b| )\\.(\\b| )"
+				}
+			]
+		},
+		"constants": {
+			"patterns": [
+				{
+					"name": "constant.language.kodiak",
+					"match": "\\b(true|false|unit)\\b"
+				}
+			]
+		}
+	},
+	"scopeName": "source.kodiak"
+}

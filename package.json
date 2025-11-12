@@ -1,0 +1,25 @@
+{
+  "name": "kodiak",
+  "displayName": "Kodiak",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "kodiak",
+      "aliases": ["Kodiak", "kodiak"],
+      "extensions": [".kodiak",".kod"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "kodiak",
+      "scopeName": "source.kodiak",
+      "path": "./syntaxes/kodiak.tmLanguage.json"
+    }]
+  }
+}
