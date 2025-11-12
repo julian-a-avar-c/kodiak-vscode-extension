@@ -78,7 +78,8 @@ connection.languages.semanticTokens.on((params: SemanticTokensParams) => {
                 // Check if it's a whole word
                 const before = index === 0 ? ' ' : line[index - 1];
                 const after = index + keyword.length >= line.length ? ' ' : line[index + keyword.length];
-                if (!/\w/.test(before) && !/\w/.test(after)) {
+                const word = /[a-zA-Z~!$%^&*\-+|<>/?][0-9a-zA-Z~!$%^&*\-+|'"<>/?]*/
+                if (!word.test(before) && !word.test(after)) {
                     builder.push(lineIndex, index, keyword.length, 5, 0); // 5 = keyword token type
                 }
                 index += keyword.length;

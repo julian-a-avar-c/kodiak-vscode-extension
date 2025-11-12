@@ -20,7 +20,7 @@ export function activate(context: ExtensionContext) {
 
     // The server is implemented in node
     const serverModule = context.asAbsolutePath(
-        path.join('server', 'out', 'server.js')
+        path.join('..', 'server', 'out', 'server.js')
     );
 
     // Debug options for the server
