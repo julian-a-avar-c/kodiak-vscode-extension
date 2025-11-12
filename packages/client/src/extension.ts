@@ -1,32 +1,53 @@
+// client/src/extension.ts - Updated version
 import * as path from 'path';
-
-import { workspace, ExtensionContext } from 'vscode';
-import { LanguageClient, LanguageClientOptions, ServerOptions, TransportKind } from 'vscode-languageclient/node';
+import { workspace, ExtensionContext, window, StatusBarAlignment, StatusBarItem } from 'vscode';
+import {
+    LanguageClient,
+    LanguageClientOptions,
+    ServerOptions,
+    TransportKind,
+    State
+} from 'vscode-languageclient/node';
 
 let client: LanguageClient;
+let statusBarItem: StatusBarItem;
 
 export function activate(context: ExtensionContext) {
-    // The server is implemented in node
-    const serverModule = context.asAbsolutePath(path.join('server', 'out', 'server.js'));
+    // Create status bar item
+    statusBarItem = window.createStatusBarItem(StatusBarAlignment.Right, 100);
+    statusBarItem.text = "Kodiak";
+    statusBarItem.show();
 
-    // If the extension is launched in debug mode then the debug server options are used
+    // The server is implemented in node
+    const serverModule = context.asAbsolutePath(
+        path.join('server', 'out', 'server.js')
+    );
+
+    // Debug options for the server
     const debugOptions = { execArgv: ['--nolazy', '--inspect=6009'] };
 
-    // The server options
+    // Server options
     const serverOptions: ServerOptions = {
-        run: { module: serverModule, transport: TransportKind.ipc },
-        debug: { module: serverModule, transport: TransportKind.ipc, options: debugOptions }
-    };
-
-    // Options to control the language client
-    const clientOptions: LanguageClientOptions = {
-        documentSelector: [{ scheme: 'file', language: 'kodiak' }],
-        synchronize: {
-            fileEvents: workspace.createFileSystemWatcher('**/.kod')
+        run: {
+            module: serverModule,
+            transport: TransportKind.ipc
+        },
+        debug: {
+            module: serverModule,
+            transport: TransportKind.ipc,
+            options: debugOptions
         }
     };
 
-    // Create the language client and start the client.
+    // Client options
+    const clientOptions: LanguageClientOptions = {
+        documentSelector: [{ language: 'kodiak' }],
+        synchronize: {
+            fileEvents: workspace.createFileSystemWatcher('**/*.kodiak')
+        }
+    };
+
+    // Create the language client
     client = new LanguageClient(
         'kodiakLanguageServer',
         'Kodiak Language Server',
@@ -34,11 +55,31 @@ export function activate(context: ExtensionContext) {
         clientOptions
     );
 
-    // Start the client. This will also launch the server
-    client.start();
+    // Handle client state changes
+    client.onDidChangeState((event) => {
+        switch (event.newState) {
+            case State.Running:
+                statusBarItem.text = "Kodiak $(check)";
+                break;
+            case State.Starting:
+                statusBarItem.text = "Kodiak $(sync~spin)";
+                break;
+            case State.Stopped:
+                statusBarItem.text = "Kodiak $(error)";
+                break;
+        }
+    });
+
+    // Start the client with error handling
+    client.start().catch(error => {
+        window.showErrorMessage(`Kodiak Language Server failed to start: ${error.message}`);
+        statusBarItem.text = "Kodiak $(error)";
+        console.error('Failed to start language server:', error);
+    });
 }
 
 export function deactivate(): Thenable<void> | undefined {
+    statusBarItem?.dispose();
     if (!client) {
         return undefined;
     }

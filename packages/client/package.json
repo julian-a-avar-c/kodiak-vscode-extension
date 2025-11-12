@@ -77,6 +77,7 @@
     "vscode:prepublish": "pnpm run compile",
     "compile": "tsc -b",
     "watch": "tsc -b -w",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "clean": "rm -rf out"
   }
 }

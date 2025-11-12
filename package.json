@@ -4,6 +4,7 @@
     "scripts": {
         "compile": "pnpm -r compile",
         "watch": "pnpm -r watch",
+        "clean": "pnpm -r run clean",
         "vscode:prepublish": "pnpm -r vscode:prepublish"
     },
     "devDependencies": {
